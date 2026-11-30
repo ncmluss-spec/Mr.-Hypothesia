@@ -1,1 +1,54 @@
 
+name: Submit a Hypothesis
+description: Share your scientific or creative hypothesis with Mr. Hypothesia.
+title: "[Hypothesis] "
+body:
+  - type: input
+    id: name
+    attributes:
+      label: Your name
+      placeholder: Enter your name
+    validations:
+      required: true
+
+  - type: dropdown
+    id: subject
+    attributes:
+      label: Subject
+      options:
+        - Physics
+        - Biology
+        - Chemistry
+        - Mathematics
+        - Technology
+        - Psychology
+        - Space
+        - Society
+    validations:
+      required: true
+
+  - type: input
+    id: title
+    attributes:
+      label: Hypothesis title
+      placeholder: Give your hypothesis a title
+    validations:
+      required: true
+
+  - type: textarea
+    id: hypothesis
+    attributes:
+      label: Your hypothesis
+      description: Explain your idea using If, Then, Because.
+      placeholder: Write your hypothesis here...
+    validations:
+      required: true
+
+  - type: textarea
+    id: reasoning
+    attributes:
+      label: Reasoning or testing method
+      placeholder: Explain how your idea could be tested.
+    validations:
+      required: false
+      
