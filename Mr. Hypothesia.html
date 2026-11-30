@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Mr. Hypothesia</title>
+<style>
+:root{--bg:#fff;--alt:#f5f5f7;--card:#f5f5f7;--tx:#1d1d1f;--mut:#6e6e73;--a:#0071e3;--bd:#d2d2d7;--glow:rgba(0,113,227,.12);box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#000;--alt:#1d1d1f;--card:#1d1d1f;--tx:#f5f5f7;--mut:#86868b;--a:#2997ff;--bd:#424245;--glow:rgba(41,151,255,.15);color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#000;--alt:#1d1d1f;--card:#1d1d1f;--tx:#f5f5f7;--mut:#86868b;--a:#2997ff;--bd:#424245;--glow:rgba(41,151,255,.15);color-scheme:dark}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:60px}
+body{margin:0;background:var(--bg);color:var(--tx);font:17px/1.47 -apple-system,BlinkMacSystemFont,"SF Pro Text","Helvetica Neue",Helvetica,Arial,sans-serif;letter-spacing:-.022em;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+nav{position:sticky;top:0;z-index:20;display:flex;align-items:center;justify-content:space-between;padding:0 max(5vw,16px);height:48px;backdrop-filter:saturate(180%) blur(20px);-webkit-backdrop-filter:saturate(180%) blur(20px);background:color-mix(in srgb,var(--bg) 80%,transparent);border-bottom:1px solid color-mix(in srgb,var(--bd) 50%,transparent)}
+.logo{font-weight:600;font-size:1rem}
+nav div{display:flex;gap:2px;flex-wrap:wrap}
+.nb{background:none;border:0;color:var(--tx);opacity:.8;padding:6px 10px;cursor:pointer;font:inherit;font-size:.78rem;transition:opacity .25s}.nb:hover{opacity:1;color:var(--a)}
+main{max-width:1050px;margin:auto;padding:0 max(5vw,16px) 70px}
+.hero{text-align:center;padding:90px 0 50px}
+.badge{display:inline-block;color:var(--a);font-size:1.1rem;font-weight:600;animation:pop .9s both}
+h1{font-size:clamp(3rem,11vw,6rem);line-height:1.03;margin:10px 0 14px;font-weight:700;letter-spacing:-.045em;animation:pop 1s .1s both}
+@keyframes pop{from{opacity:0;transform:translateY(24px)}}
+.type{color:var(--mut);min-height:1.8em;font-size:clamp(1.2rem,3.5vw,1.75rem);font-weight:500;letter-spacing:-.02em}.type:after{content:"";display:inline-block;width:2px;height:1em;background:var(--a);margin-left:3px;vertical-align:-.1em;animation:bl 1s steps(1) infinite}@keyframes bl{50%{opacity:0}}
+.btn{display:inline-block;margin:8px 6px;padding:12px 22px;border:0;border-radius:980px;font:inherit;font-size:1.05rem;color:#fff;background:var(--a);cursor:pointer;transition:transform .25s,filter .25s}.btn:hover{filter:brightness(1.12);transform:scale(1.03)}
+.btn.g{background:none;color:var(--a);box-shadow:inset 0 0 0 1px var(--a)}.btn.s{padding:7px 16px;font-size:.88rem}.btn.r{background:#e30000;color:#fff;box-shadow:none}
+.view{display:none;animation:in .6s both}.view.on{display:block}@keyframes in{from{opacity:0;transform:translateY(18px)}}
+h2{font-size:clamp(1.9rem,5vw,2.8rem);margin:60px 0 6px;font-weight:700;letter-spacing:-.035em;line-height:1.1}.sub{color:var(--mut);font-size:1.2rem;margin:0 0 28px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:16px}
+.card{background:var(--card);border:0;border-radius:28px;padding:26px;transition:transform .4s cubic-bezier(.2,.8,.2,1),box-shadow .4s}
+.card:hover{box-shadow:0 10px 36px rgba(0,0,0,.12)}
+.sc{cursor:pointer;text-align:left;color:var(--tx);font:inherit;border:0;min-height:170px}.sc .ic{font-size:2.4rem;display:block}.sc b{display:block;margin-top:14px;font-size:1.3rem;font-weight:600}.sc small{color:var(--a);font-size:.95rem}
+.sc:hover{transform:scale(1.03)}
+.rv{opacity:0;transform:translateY(40px);transition:opacity .9s,transform .9s cubic-bezier(.2,.8,.2,1)}.rv.v{opacity:1;transform:none}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:22px}.chip{padding:7px 16px;border-radius:980px;border:0;background:var(--alt);color:var(--tx);cursor:pointer;font:inherit;font-size:.9rem;transition:.25s}.chip.on{background:var(--tx);color:var(--bg)}
+.hy h3{margin:10px 0 4px;font-size:1.5rem;font-weight:600;letter-spacing:-.03em}.tag{font-size:.78rem;font-weight:600;color:var(--a)}.meta{color:var(--mut);font-size:.88rem}
+.hy{margin-bottom:16px}.hy p{margin:6px 0}.vt{display:flex;gap:8px;margin-top:12px}
+form{display:grid;gap:16px;max-width:640px}label{font-weight:600;font-size:.9rem;display:grid;gap:6px}
+input,select,textarea{font:inherit;padding:13px 16px;border-radius:14px;border:1px solid var(--bd);background:var(--bg);color:var(--tx);transition:.2s}input:focus,select:focus,textarea:focus{outline:0;border-color:var(--a);box-shadow:0 0 0 4px var(--glow)}
+.note{padding:16px 20px;background:var(--alt);border-radius:18px;color:var(--mut);font-size:.9rem}
+.toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom,0px));transform:translate(-50%,100px);background:var(--tx);color:var(--bg);padding:12px 24px;border-radius:980px;z-index:50;transition:.45s;font-size:.95rem}.toast.on{transform:translate(-50%,0)}
+.founder{display:flex;gap:22px;align-items:center;flex-wrap:wrap}.av{width:88px;height:88px;border-radius:50%;display:grid;place-items:center;font-size:1.8rem;font-weight:700;color:#fff;background:linear-gradient(135deg,#0071e3,#7a5cff,#ff5ca8)}
+footer{text-align:center;color:var(--mut);font-size:.78rem;padding:24px max(5vw,16px);background:var(--alt);border-top:1px solid var(--bd)}
+.empty{color:var(--mut);padding:36px;text-align:center;background:var(--alt);border-radius:24px}
+.stats{display:flex;gap:44px;justify-content:center;margin-top:40px;flex-wrap:wrap;color:var(--mut);font-size:.9rem}.stats b{display:block;font-size:2.6rem;font-weight:700;color:var(--tx);letter-spacing:-.04em}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+#pg{position:fixed;top:0;left:0;height:3px;width:0;z-index:40;background:linear-gradient(90deg,#0a84ff,#bf5af2,#ff375f,#ff9f0a)}
+h1{background:linear-gradient(90deg,#0a84ff,#bf5af2,#ff375f,#ff9f0a,#0a84ff);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:pop 1s .1s both,sh 7s linear infinite}
+@keyframes sh{to{background-position:250% 0}}
+.hero{position:relative;will-change:transform,opacity}
+.mesh{position:absolute;inset:-40px -10% auto;height:520px;z-index:-1;filter:blur(70px);opacity:.5;pointer-events:none}
+.mesh i{position:absolute;width:300px;height:300px;border-radius:50%;animation:dr 12s ease-in-out infinite alternate}
+.mesh i:nth-child(1){background:#0a84ff;left:8%;top:40px}.mesh i:nth-child(2){background:#bf5af2;left:34%;top:120px;animation-delay:-3s}
+.mesh i:nth-child(3){background:#ff375f;left:56%;top:30px;animation-delay:-6s}.mesh i:nth-child(4){background:#ff9f0a;left:72%;top:150px;animation-delay:-9s}
+@keyframes dr{to{transform:translate(50px,60px) scale(1.25)}}
+.mq{overflow:hidden;margin:20px -5vw 0;padding:14px 0;-webkit-mask:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);mask:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}
+.mq div{display:flex;gap:44px;width:max-content;animation:mq 32s linear infinite}.mq span{font-size:clamp(1.8rem,5vw,3rem);font-weight:700;letter-spacing:-.04em;white-space:nowrap;color:var(--c)}
+@keyframes mq{to{transform:translateX(-50%)}}
+.sc{background:linear-gradient(160deg,color-mix(in srgb,var(--c) 24%,var(--card)),var(--card) 70%)}
+.sc .ic{filter:drop-shadow(0 6px 14px var(--c));animation:bob 4s ease-in-out infinite}@keyframes bob{50%{transform:translateY(-6px) rotate(5deg)}}
+.sc small{color:var(--c)}.sc:hover{box-shadow:0 18px 50px color-mix(in srgb,var(--c) 40%,transparent)}
+.band{position:relative;margin:70px 0 10px;padding:clamp(50px,10vw,110px) clamp(24px,6vw,70px);background:#000;border-radius:36px;overflow:hidden;isolation:isolate}
+.band:before,.band:after{content:"";position:absolute;width:420px;height:420px;border-radius:50%;filter:blur(90px);opacity:.45;z-index:-1;animation:dr 10s ease-in-out infinite alternate}
+.band:before{background:#5e5ce6;left:-120px;top:-120px}.band:after{background:#ff375f;right:-120px;bottom:-140px;animation-delay:-5s}
+.wr{margin:0;font-size:clamp(1.7rem,5.2vw,3.4rem);font-weight:700;line-height:1.15;letter-spacing:-.04em}
+.wr span{color:#fff;opacity:.2;transition:opacity .4s}.wr span.on{opacity:1}
+.btn{will-change:transform}
+</style></head><body>
+<nav><span class="logo">Mr. Hypothesia</span><div>
+<button class="nb" data-go="home">Home</button><button class="nb" data-go="explore">Explore</button><button class="nb" data-go="submit">Submit</button><button class="nb" data-go="about">Founder</button><button class="nb" id="rvBtn" data-go="review" style="display:none">Review (<span id="pc">0</span>)</button></div></nav>
+<main>
+<section class="view on" id="home"><div class="hero"><div class="mesh"><i></i><i></i><i></i><i></i></div><span class="badge">For educational purposes only.</span>
+<h1>Mr. Hypothesia.</h1><div class="type" id="ty"></div>
+<p><button class="btn" data-go="submit">Post a Hypothesis</button><button class="btn g" data-go="explore">Explore Ideas</button></p>
+<div class="stats"><div><b id="s1">0</b>Published</div><div><b id="s2">8</b>Subjects</div><div><b id="s3">0</b>Awaiting review</div></div></div>
+<div class="mq"><div id="mqi"></div></div>
+<h2 class="rv">Choose a subject</h2><p class="sub rv">Tap a subject to see the hypotheses shared there.</p><div class="grid" id="sg"></div>
+<section class="band rv"><p class="wr" id="wr">Every discovery begins with a hypothesis. Ask boldly. Predict clearly. Test honestly. Learn together.</p></section>
+<h2 class="rv">How it works</h2><div class="grid">
+<div class="card rv"><span class="ic">✍️</span><b> 1. Write</b><p class="meta">Share your hypothesis using the form.</p></div>
+<div class="card rv"><span class="ic">🔎</span><b> 2. Review</b><p class="meta">Founder Chirag Jangid reads every submission.</p></div>
+<div class="card rv"><span class="ic">🚀</span><b> 3. Publish</b><p class="meta">Once agreed, it goes live for everyone.</p></div></div></section>
+
+<section class="view" id="explore"><h2>Explore hypotheses</h2><p class="sub">Approved ideas, organised by subject.</p><div class="chips" id="chips"></div><div id="list"></div></section>
+
+<section class="view" id="submit"><h2>Submit your hypothesis</h2><p class="sub">It will be published after the founder approves it.</p>
+<form id="f"><label>Your name<input id="fn" required maxlength="60"></label>
+<label>Subject<select id="fs"></select></label>
+<label>Title<input id="ft" required maxlength="120"></label>
+<label>Hypothesis (If… then… because…)<textarea id="fh" rows="4" required maxlength="800"></textarea></label>
+<label>Reasoning or how it could be tested<textarea id="fr" rows="3" maxlength="800"></textarea></label>
+<button class="btn" type="submit">Send for approval</button></form>
+<p class="note" style="margin-top:20px">Hypotheses are shared for learning and discussion only, not as proven facts or professional advice.</p></section>
+
+<section class="view" id="review"><h2>Founder review</h2><p class="sub">Only the founder sees this. Approve to publish, or reject.</p><div id="pl"></div></section>
+
+<section class="view" id="about"><h2>The founder</h2><div class="card founder"><div class="av">CJ</div><div><h3 style="margin:0">CHIRAG JANGID</h3><p class="meta" style="margin:4px 0">Founder of Mr. Hypothesia</p><p style="margin:0">Mr. Hypothesia is a space where curious minds propose bold ideas and learn by testing them. Every hypothesis is reviewed and approved by the founder before it appears.</p></div></div>
+<p class="note" style="margin-top:20px">This website is for educational purposes only.</p></section>
+</main>
+<footer>© Mr. Hypothesia · Founded by CHIRAG JANGID · For educational purposes only</footer>
+<div class="toast" id="to"></div>
+<div id="pg"></div><script>
+const SUBJ=[["Physics","⚛️","#0a84ff"],["Biology","🧬","#30d158"],["Chemistry","🧪","#ff9f0a"],["Mathematics","📐","#bf5af2"],["Technology","💻","#64d2ff"],["Psychology","🧠","#ff375f"],["Space","🪐","#5e5ce6"],["Society","🌍","#ffd60a"]];
+const $=s=>document.querySelector(s);let db=null,isOwner=false,approved=[],pending=[],filt="All",local=false;
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+function toast(t){const e=$("#to");e.textContent=t;e.classList.add("on");setTimeout(()=>e.classList.remove("on"),2600)}
+function go(id){document.querySelectorAll(".view").forEach(v=>v.classList.toggle("on",v.id===id));scrollTo({top:0,behavior:"smooth"});if(id==="explore")draw();if(id==="review")drawP();obs()}
+document.addEventListener("click",e=>{const g=e.target.closest("[data-go]");if(g)go(g.dataset.go)});
+$("#sg").innerHTML=SUBJ.map(([n,i,c])=>`<button class="card sc rv" data-s="${n}" style="--c:${c}"><span class="ic">${i}</span><b>${n}</b><small>View hypotheses →</small></button>`).join("");
+$("#sg").addEventListener("click",e=>{const b=e.target.closest("[data-s]");if(b){filt=b.dataset.s;go("explore")}});
+$("#fs").innerHTML=SUBJ.map(([n])=>`<option>${n}</option>`).join("");
+function chips(){$("#chips").innerHTML=["All",...SUBJ.map(s=>s[0])].map(n=>`<button class="chip ${n===filt?"on":""}" data-f="${n}">${n}</button>`).join("")}
+$("#chips").addEventListener("click",e=>{const b=e.target.closest("[data-f]");if(b){filt=b.dataset.f;draw()}});
+function icon(n){return(SUBJ.find(s=>s[0]===n)||[0,"💡"])[1]}
+function draw(){chips();const L=approved.filter(h=>filt==="All"||h.subject===filt).sort((a,b)=>(b.approvedAt||0)-(a.approvedAt||0));
+$("#list").innerHTML=L.length?L.map(h=>`<article class="card hy"><span class="tag">${icon(h.subject)} ${esc(h.subject)}</span><h3>${esc(h.title)}</h3><p>${esc(h.hypothesis)}</p>${h.reasoning?`<p class="meta"><b>Reasoning:</b> ${esc(h.reasoning)}</p>`:""}<p class="meta">By ${esc(h.name)} · Approved by Chirag Jangid</p><div class="vt"><button class="btn g s" data-lk="${esc(h.id)}">👍 ${h.likes||0}</button></div></article>`).join(""):`<div class="empty">No approved hypotheses in ${esc(filt)} yet. Be the first to submit one!</div>`;
+stats()}
+function drawP(){$("#pl").innerHTML=pending.length?pending.map(h=>`<article class="card hy"><span class="tag">${icon(h.subject)} ${esc(h.subject)}</span><h3>${esc(h.title)}</h3><p>${esc(h.hypothesis)}</p>${h.reasoning?`<p class="meta">${esc(h.reasoning)}</p>`:""}<p class="meta">Submitted by ${esc(h.name)}</p><div class="vt"><button class="btn s" data-ap="${esc(h.id)}">✔ Agree &amp; publish</button><button class="btn r s" data-rj="${esc(h.id)}">✖ Reject</button></div></article>`).join(""):`<div class="empty">No submissions waiting.</div>`;stats()}
+function stats(){$("#s1").textContent=approved.length;$("#s3").textContent=pending.length;$("#pc").textContent=pending.length}
+function setOwner(){$("#rvBtn").style.display=isOwner?"":"none"}
+$("#f").addEventListener("submit",async e=>{e.preventDefault();
+const id="h"+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+const d={id,name:$("#fn").value.trim(),subject:$("#fs").value,title:$("#ft").value.trim(),hypothesis:$("#fh").value.trim(),reasoning:$("#fr").value.trim(),createdAt:Date.now()};
+try{if(db)await db.collection("pending").doc(id).set(d);else{pending.push(d);drawP();stats()}
+e.target.reset();toast("Sent! It will appear once the founder approves.");go("home")}catch(x){toast("Could not submit. You may need edit access to post.")}});
+document.addEventListener("click",async e=>{
+const a=e.target.closest("[data-ap]"),r=e.target.closest("[data-rj]"),l=e.target.closest("[data-lk]");
+try{if(a){const h=pending.find(x=>x.id===a.dataset.ap);if(!h)return;const n={...h,approvedAt:Date.now(),likes:0};
+if(db){await db.collection("approved").doc(h.id).set(n);await db.collection("pending").doc(h.id).delete()}else{pending=pending.filter(x=>x!==h);approved.push(n);drawP()}toast("Published!")}
+if(r){if(db)await db.collection("pending").doc(r.dataset.rj).delete();else{pending=pending.filter(x=>x.id!==r.dataset.rj);drawP()}toast("Rejected")}
+if(l){const h=approved.find(x=>x.id===l.dataset.lk);if(!h)return;h.likes=(h.likes||0)+1;if(isOwner&&db)await db.collection("approved").doc(h.id).update({likes:h.likes});draw()}}catch(x){toast("Action not allowed")}});
+(async()=>{try{const c=window.claude&&await claude.use("db");const u=window.claude&&await claude.use("user");isOwner=u?(await u.isOwner()):false;setOwner();
+if(!c){local=true;return}db=c;
+db.collection("approved").onSnapshot(s=>{approved=s.docs.map(d=>d.data());draw()},()=>{});
+if(isOwner)db.collection("pending").onSnapshot(s=>{pending=s.docs.map(d=>d.data());drawP()},()=>{})}catch(x){}})();
+// typing
+const ph=["Every great discovery starts with a question.","If this, then that. Because…","Share it. Test it. Learn from it."];let pi=0,ci=0,dl=false;
+(function t(){const s=ph[pi];ci+=dl?-1:1;$("#ty").textContent=s.slice(0,ci);let w=dl?30:60;if(!dl&&ci===s.length){dl=true;w=1600}else if(dl&&ci===0){dl=false;pi=(pi+1)%ph.length;w=400}setTimeout(t,w)})();
+// reveal
+let io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add("v");setTimeout(()=>{x.target.style.transitionDelay="";x.target.classList.remove("rv")},1500)}}),{threshold:.15});
+function obs(){document.querySelectorAll(".grid .rv").forEach((e,i)=>{if(!e.classList.contains("v"))e.style.transitionDelay=(i%4)*90+"ms"});document.querySelectorAll(".rv:not(.v)").forEach(e=>io.observe(e))}obs();
+// tilt
+document.addEventListener("mousemove",e=>{const c=e.target.closest&&e.target.closest(".sc");if(!c)return;const r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;c.style.transform=`perspective(600px) rotateY(${x*6}deg) rotateX(${-y*6}deg) scale(1.03)`});
+document.addEventListener("mouseout",e=>{const c=e.target.closest&&e.target.closest(".sc");if(c)c.style.transform=""});
+
+// marquee
+$("#mqi").innerHTML=[...SUBJ,...SUBJ].map(([n,i,c])=>`<span style="--c:${c}">${n}</span>`).join("");
+// word reveal
+const wr=$("#wr");wr.innerHTML=wr.textContent.split(" ").map(w=>`<span>${w}</span>`).join(" ");const ws=[...wr.children];
+// count up
+(function(){const el=$("#s2");let t0=null;(function f(t){t0=t0||t;const p=Math.min((t-t0)/1200,1);el.textContent=Math.round(8*(1-Math.pow(1-p,3)));if(p<1)requestAnimationFrame(f)})(performance.now())})();
+// scroll effects
+function sc(){const y=scrollY,h=document.documentElement.scrollHeight-innerHeight;$("#pg").style.width=(h>0?y/h*100:0)+"%";
+const hero=document.querySelector(".hero");if(y<1000&&hero){hero.style.transform=`translateY(${y*.3}px) scale(${1-Math.min(y/2000,.1)})`;hero.style.opacity=Math.max(1-y/650,0)}
+const r=wr.getBoundingClientRect();if(r.height){const p=Math.min(Math.max((innerHeight*.85-r.top)/(r.height+innerHeight*.25),0),1),n=Math.round(p*ws.length);ws.forEach((w,i)=>w.classList.toggle("on",i<n))}}
+addEventListener("scroll",sc,{passive:true});sc();
+// magnetic buttons
+document.addEventListener("mousemove",e=>{const b=e.target.closest&&e.target.closest(".btn");if(!b)return;const r=b.getBoundingClientRect();b.style.transform=`translate(${(e.clientX-r.left-r.width/2)*.18}px,${(e.clientY-r.top-r.height/2)*.25}px) scale(1.04)`});
+document.addEventListener("mouseout",e=>{const b=e.target.closest&&e.target.closest(".btn");if(b)b.style.transform=""});
+stats();
+</script></body></html>
